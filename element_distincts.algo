@@ -1,0 +1,53 @@
+ALGORITHM element_distincts
+VAR
+    i, j, n1, n2, sum : INTEGER
+    est_dans : BOOLEAN
+    set, set2 : ARRAY[0..99] OF INTEGER
+BEGIN
+    // --- Entrée des données ---
+    Write("Donner la taille du premier tableau : ")
+    Read(n1)
+    FOR i FROM 0 TO n1-1 DO
+        Write("Donner l’élément ", i+1, " du premier tableau : ")
+        Read(set[i])
+    END_FOR
+
+    Write("Donner la taille du deuxième tableau : ")
+    Read(n2)
+    FOR i FROM 0 TO n2-1 DO
+        Write("Donner l’élément ", i+1, " du deuxième tableau : ")
+        Read(set2[i])
+    END_FOR
+
+    // --- Traitement : calcul de la somme des éléments distincts ---
+    sum := 0
+
+    // Vérifier les éléments uniques du premier tableau
+    FOR i FROM 0 TO n1-1 DO
+        est_dans := FAUX
+        FOR j FROM 0 TO n2-1 DO
+            IF set[i] = set2[j] THEN
+                est_dans := VRAI
+            END_IF
+        END_FOR
+        IF est_dans = FAUX THEN
+            sum := sum + set[i]
+        END_IF
+    END_FOR
+
+    // Vérifier les éléments uniques du deuxième tableau
+    FOR j FROM 0 TO n2-1 DO
+        est_dans := FAUX
+        FOR i FROM 0 TO n1-1 DO
+            IF set2[j] = set[i] THEN
+                est_dans := VRAI
+            END_IF
+        END_FOR
+        IF est_dans = FAUX THEN
+            sum := sum + set2[j]
+        END_IF
+    END_FOR
+
+    // --- Sortie du résultat ---
+    Write("La somme des éléments distincts est : ", sum)
+END
